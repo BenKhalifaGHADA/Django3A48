@@ -19,9 +19,17 @@ class Doctor(User):
         validators=[ MinLengthValidator(6)]
     )
     specialities=models.ManyToManyField(Speciality,related_name='doctors',blank=True)
+    class Meta:
+        verbose_name = "médecin"
+        verbose_name_plural = "médecins"
+ 
+    def __str__(self):
+        return f"Dr {self.last_name} {self.first_name}"
+
 def validate_past_date(value):
     if value >= timezone.localdate():
         raise ValidationError("The date must be in the past.")
+
     
 class Patient(User):
     national_id=models.CharField(
@@ -43,3 +51,9 @@ class Patient(User):
         if self.birth_date and self.birth_date >= timezone.localdate():
             raise ValidationError({'birth_date': "The date must be in the past."})
 
+    class Meta:
+        verbose_name = "patient"
+        verbose_name_plural = "patients"
+ 
+    def __str__(self):
+        return f"{self.last_name} {self.first_name}"

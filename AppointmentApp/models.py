@@ -36,3 +36,6 @@ class Appointment(models.Model):
         constraints=[
             models.UniqueConstraint(fields=['doctor', 'patient', 'appointment_date'], name='unique_appointment_per_patient_per_doctor_per_date',)
         ]
+    def __str__(self):
+        return f"{self.patient} avec {self.doctor} le {self.appointment_date}"
+ 
