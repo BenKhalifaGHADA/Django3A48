@@ -48,11 +48,11 @@ class AppointmentAdmin(admin.ModelAdmin):
     ordering = ('-appointment_date',)
     readonly_fields = ('created_at', 'updated_at')
     fieldsets = (
-        ("Participants", {"fields": ("doctor", "patient")}),
-        ("Planification", {"fields": ("appointment_date","status")}),
-        ("Dossier", {"fields": ("reason", "prescription")}),
-        ("Suivi", {"fields": ("created_at", "updated_at")}),
-    )
+           ("Participants", {"fields": ("doctor", "patient")}),
+           ("Planification", {"fields": ("appointment_date","status")}),
+           ("Dossier", {"fields": ("reason", "prescription")}),
+           ("Suivi", {"fields": ("created_at", "updated_at")}),
+       )
     actions = ['confirm_appointments', 'cancel_appointments']
     autocomplete_fields = ('doctor', 'patient')
     list_per_page = 20

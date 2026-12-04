@@ -1,9 +1,4 @@
 from django.contrib import admin
-from django.utils import timezone
-
-# Register your models here.
-from datetime import timedelta
-
 from django.contrib.auth.admin import UserAdmin
 from .models import Doctor , Patient, Speciality, User
 # Register your models here.@admin.register(User)
