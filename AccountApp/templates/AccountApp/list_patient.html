@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <title>Liste des patients</title>
+        <link rel="stylesheet" 
+        href="{% static "css/bootstrap.min.css" %}">
+    </head>    
+    <body class="bg-light">
+        <div class="container my-4">
+            <h1 class="mb-4">
+                Liste des patients
+               <img src="{% static "img/logo.png" %}" height="40"
+               widh="40"> 
+            <h1>
+            <div class="row">        
+        {% for patient in patients %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                  <h5 class="card-title">{{patient}}</h5>
+                  <p class="card-text text-muted">
+                    National ID : 
+                    {{ patient.national_id}}
+                  </p>
+                   <p class="card-text text-muted">
+                    phone : 
+                    {{ patient.phone}}
+                  </p>
+                    <p class="card-text text-muted">
+                   
+                  <a href="{% url 'mes_rdv' patient.id %}"> Mes rendez-vous : </a>
+                  </p>
+
+           
+                </div>
+            </div>
+        </div>          
+        {%empty%}
+        <p>Auncun patient enregistré</p>
+        {% endfor %}
+    </body>    
+</html>

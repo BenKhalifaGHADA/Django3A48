@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes rendez-vous</title>
+</head>
+<body>
+    <h1> Rendez-vous de {{patient}} </h1>
+    <table>
+       <tr>
+           <th>Date</th>
+           <th>Medecin</th>
+           <th>Durée</th>
+           <th>Status</th>
+           <th>Actions</th>
+        </tr>
+      {% for app in appointments %}
+        <tr>
+           <td>{{app.appointment_date}}</td>
+           <td>{{app.doctor}}</td>
+           <td>{{app.duration}}</td>
+           <td>{{app.status}}</td>
+        <td><a href="{% url 'detail_rdv' patient.id app.id %}" class="btn btn-sm btn-outline-primary">Détails</a><td>
+        </tr>
+        {% empty %}
+        Aucun RDV enregistré
+        {% endfor %}    
+    </table>    
+    <a href="{% url 'ListPatient' %}">Liste des patients</a>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% load static %}
+<html lang="fr">
+    <head>
+        <title>Détails d'un médecin</title>
+        <link rel="stylesheet" 
+        href="{% static "css/bootstrap.min.css" %}">
+    </head>  
+    <body>
+    <h1>{{ doctor }}</h1>
+    <h2>Liste des specialités </h2>
+    {% for speciality in doctor.specialities.all %}
+               
+                {{speciality.name}}
+              
+                {% empty %}
+                
+                 Auncune specialité
+                
+    {% endfor %}
+
+    
+    <h2>Liste des RDV</h2>
+    {% for rdv in appointments %}
+        {{rdv.duration}}
+        {{rdv.status}}
+        {{rdv.patient}}
+    {% empty %}    
+    {% endfor%}
+    <a href="{% url "listmedecin" %}">Retour à la liste des médecins</a>
+    </body>
+</html>    
