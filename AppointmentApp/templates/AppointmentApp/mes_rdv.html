@@ -6,7 +6,11 @@
     <title>Mes rendez-vous</title>
 </head>
 <body>
-    <h1> Rendez-vous de {{patient}} </h1>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Rendez-vous de {{ patient }}</h1>
+        <a href="{% url 'prendre_rdv' patient.id %}" class="btn btn-success">+ Prendre un rendez-vous</a>
+    </div>
+
     <table>
        <tr>
            <th>Date</th>
@@ -21,11 +25,25 @@
            <td>{{app.doctor}}</td>
            <td>{{app.duration}}</td>
            <td>{{app.status}}</td>
-        <td><a href="{% url 'detail_rdv' patient.id app.id %}" class="btn btn-sm btn-outline-primary">Détails</a><td>
-        </tr>
+        <td>
+            <a href="{% url 'detail_rdv' patient.id app.id %}" class="btn btn-sm btn-outline-primary">Détails</a><td>
+            {% if app.status == 'PENDING' %}
+        <a href="{% url 'update_rdv' app.id %}" class="btn btn-sm btn-outline-secondary">Modifier</a>
+        
+        
+        {% endif %} 
+        <form method="post" action="{% url 'annuler_rdv' patient.id app.id %}" class="d-inline">
+                        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-warning"
+             {% if app.status == 'REJECTED' %}disabled{% endif %}>Annuler</button>
+        </form>
+                            <a href="{% url 'delete_rdv' app.id %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+            </tr>
         {% empty %}
         Aucun RDV enregistré
         {% endfor %}    
+        
+
     </table>    
     <a href="{% url 'ListPatient' %}">Liste des patients</a>
 </body>

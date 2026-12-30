@@ -40,5 +40,6 @@ class Appointment(models.Model):
     def __str__(self):
         return f"{self.patient} avec {self.doctor} le {self.appointment_date}"
  
+    
     def get_absolute_url(self):
-        return reverse('detail_rdv_genrique', args=[self.pk])
+        return reverse('detail_rdv_generique', args=[self.pk])

@@ -1,8 +1,11 @@
-from django.shortcuts import render,get_object_or_404
+from django.shortcuts import get_object_or_404, redirect, render
 from django.http import Http404
 from AccountApp.models import Patient
 from .models import Appointment
-from django.views.generic import DetailView,CreateView
+from django.views.decorators.http import require_POST
+from django.views.generic import DetailView,CreateView,UpdateView,DeleteView
+from django.urls import reverse_lazy
+
 def MesRDV(request,patient_id):
     try:
        patient=Patient.objects.get(pk=patient_id)
@@ -37,3 +40,16 @@ class PrendreRDV(CreateView):
     def form_valid(self, form):
         form.instance.patient=get_object_or_404(Patient,pk=self.kwargs['patient_id'])
         return super().form_valid(form)
+class UpdateRdv(UpdateView):
+    queryset = Appointment.objects.filter(status=Appointment.Status.PENDING)
+    fields = ['appointment_date', 'reason']
+
+@require_POST
+def AnnulerRdv(request, patient_id, rdv_id):
+    rdv = get_object_or_404(Appointment, pk=rdv_id, patient_id=patient_id)
+    rdv.status = Appointment.Status.REJECTED
+    rdv.save(update_fields=['status', 'updated_at'])
+    return redirect('mes_rdv', patient_id=patient_id)
+class DeleteRdv(DeleteView):
+    model = Appointment
+    success_url = reverse_lazy('ListPatient')
